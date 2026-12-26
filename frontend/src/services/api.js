@@ -1,15 +1,21 @@
 
 import axios from "axios";
 
+// Use the deployed backend URL in production
+// Use localhost during local development
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  "http://localhost:8081/api";
+
 const api = axios.create({
-  baseURL: "http://localhost:8081/api",
+  baseURL: API_BASE_URL.replace(/\/+$/, ""),
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },
 });
 
-// Existing reconciliation APIs
+// Reconciliation APIs
 export const getSummary = async () => {
   const response = await api.get("/reconciliation/summary");
   return response.data;

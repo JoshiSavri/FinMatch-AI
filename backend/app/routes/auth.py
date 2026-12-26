@@ -23,6 +23,14 @@ ALGORITHM = "HS256"
 SESSION_DAYS = 7
 COOKIE_NAME = "finmatch_session"
 
+COOKIE_SECURE = os.getenv(
+    "COOKIE_SECURE", "false"
+).lower() == "true"
+
+COOKIE_SAMESITE = os.getenv(
+    "COOKIE_SAMESITE", "lax"
+).lower()
+
 
 class SignupRequest(BaseModel):
     name: str = Field(min_length=2, max_length=100)
@@ -103,8 +111,8 @@ def set_session_cookie(response: Response, user_id: str):
         key=COOKIE_NAME,
         value=token,
         httponly=True,
-        secure=os.getenv("COOKIE_SECURE", "false").lower() == "true",
-        samesite="lax",
+        secure=COOKIE_SECURE,
+        samesite=COOKIE_SAMESITE,
         max_age=SESSION_DAYS * 24 * 60 * 60,
         path="/",
     )
@@ -245,7 +253,8 @@ def logout(response: Response):
         key=COOKIE_NAME,
         path="/",
         httponly=True,
-        samesite="lax",
+        secure=COOKIE_SECURE,
+        samesite=COOKIE_SAMESITE,
     )
 
     return {"message": "Logged out successfully"}
