@@ -1,0 +1,61 @@
+reference_id,bank_count,razorpay_count,ledger_count,bank_amounts,razorpay_amounts,ledger_amounts,status,explanation
+FIN-0001,1,1,1,[6574.55],[6574.55],[6574.55],matched,All three financial sources agree.
+FIN-0002,1,1,1,[737.6],[737.6],[737.6],matched,All three financial sources agree.
+FIN-0003,1,1,1,[3112.78],[3112.78],[3112.78],matched,All three financial sources agree.
+FIN-0004,1,1,1,[2620.5],[2620.5],[2620.5],matched,All three financial sources agree.
+FIN-0005,1,1,1,[7496.48],[7496.48],[7496.48],matched,All three financial sources agree.
+FIN-0006,1,1,1,[6928.65],[6928.65],[6928.65],matched,All three financial sources agree.
+FIN-0007,1,1,1,[8975.71],[8975.71],[8975.71],matched,All three financial sources agree.
+FIN-0008,1,1,1,[1325.92],[1325.92],[1325.92],matched,All three financial sources agree.
+FIN-0009,1,1,1,[4508.26],[4508.26],[4508.26],matched,All three financial sources agree.
+FIN-0010,1,1,1,[783.07],[783.07],[783.07],matched,All three financial sources agree.
+FIN-0011,1,1,1,[2577.06],[2577.06],[2577.06],matched,All three financial sources agree.
+FIN-0012,1,1,1,[5300.88],[5300.88],[5300.88],matched,All three financial sources agree.
+FIN-0013,1,1,1,[752.09],[752.09],[752.09],matched,All three financial sources agree.
+FIN-0014,1,1,1,[2388.96],[2388.96],[2388.96],matched,All three financial sources agree.
+FIN-0015,1,1,1,[6673.9],[6673.9],[6673.9],matched,All three financial sources agree.
+FIN-0016,1,1,1,[5676.94],[5676.94],[5676.94],matched,All three financial sources agree.
+FIN-0017,1,1,1,[2594.19],[2594.19],[2594.19],matched,All three financial sources agree.
+FIN-0018,1,1,1,[6098.02],[6098.02],[6098.02],matched,All three financial sources agree.
+FIN-0019,1,1,1,[8189.59],[8189.59],[8189.59],matched,All three financial sources agree.
+FIN-0020,1,1,1,[561.74],[561.74],[561.74],matched,All three financial sources agree.
+FIN-0021,1,1,1,[8155.28],[8155.28],[8155.28],matched,All three financial sources agree.
+FIN-0022,1,1,1,[7132.32],[7132.32],[7132.32],matched,All three financial sources agree.
+FIN-0023,1,1,1,[3732.38],[3732.38],[3732.38],matched,All three financial sources agree.
+FIN-0024,1,1,1,[1977.06],[1977.06],[1977.06],matched,All three financial sources agree.
+FIN-0025,1,1,1,[9593.52],[9593.52],[9593.52],matched,All three financial sources agree.
+FIN-0026,1,1,1,[3697.65],[3697.65],[3697.65],matched,All three financial sources agree.
+FIN-0027,1,1,1,[1381.09],[1381.09],[1381.09],matched,All three financial sources agree.
+FIN-0028,1,1,1,[1418.81],[1418.81],[1418.81],matched,All three financial sources agree.
+FIN-0029,1,1,1,[8551.2],[8551.2],[8551.2],matched,All three financial sources agree.
+FIN-0030,1,1,1,[6235.4],[6235.4],[6235.4],matched,All three financial sources agree.
+FIN-0031,1,1,1,[8167.72],[8167.72],[8167.72],matched,All three financial sources agree.
+FIN-0032,1,1,1,[7432.45],[7432.45],[7432.45],matched,All three financial sources agree.
+FIN-0033,1,1,1,[5594.17],[5594.17],[5594.17],matched,All three financial sources agree.
+FIN-0034,1,1,1,[9744.6],[9744.6],[9744.6],matched,All three financial sources agree.
+FIN-0035,1,1,1,[4096.08],[4096.08],[4096.08],matched,All three financial sources agree.
+FIN-0036,1,1,1,[5744.39],[5744.39],[5744.39],matched,All three financial sources agree.
+FIN-0037,1,1,1,[8379.34],[8379.34],[8379.34],matched,All three financial sources agree.
+FIN-0038,1,1,1,[6375.94],[6375.94],[6375.94],matched,All three financial sources agree.
+FIN-0039,1,1,1,[8686.22],[8686.22],[8686.22],matched,All three financial sources agree.
+FIN-0040,1,1,1,[5984.85],[5984.85],[5984.85],matched,All three financial sources agree.
+FIN-0041,1,1,1,[7193.43],[7193.43],[7193.43],matched,All three financial sources agree.
+FIN-0042,1,1,1,[935.33],[935.33],[935.33],matched,All three financial sources agree.
+FIN-0043,1,1,1,[2665.03],[2665.03],[2665.03],matched,All three financial sources agree.
+FIN-0044,1,1,1,[3249.19],[3249.19],[3249.19],matched,All three financial sources agree.
+FIN-0045,1,1,1,[1258.02],[1258.02],[1258.02],matched,All three financial sources agree.
+FIN-0046,1,1,1,[2711.51],[2711.51],[2711.51],matched,All three financial sources agree.
+FIN-0047,1,1,1,[1459.51],[1459.51],[1459.51],matched,All three financial sources agree.
+FIN-0048,1,1,1,[3140.75],[3140.75],[3140.75],matched,All three financial sources agree.
+FIN-0049,1,1,1,[6539.0],[6539.0],[6539.0],matched,All three financial sources agree.
+FIN-0050,1,1,1,[3965.91],[3965.91],[3965.91],matched,All three financial sources agree.
+FIN-0051,1,1,1,[4041.72],[4016.72],[4016.72],amount_mismatch,Amounts differ across financial sources.
+FIN-0052,1,1,1,[2515.32],[2490.32],[2490.32],amount_mismatch,Amounts differ across financial sources.
+FIN-0053,1,1,1,[3061.29],[3036.29],[3036.29],amount_mismatch,Amounts differ across financial sources.
+FIN-0054,2,1,1,"[9398.22, 9398.22]",[9398.22],[9398.22],duplicate,Multiple records found for the same reference ID.
+FIN-0055,2,1,1,"[6656.34, 6656.34]",[6656.34],[6656.34],duplicate,Multiple records found for the same reference ID.
+FIN-0056,0,1,1,[],[6286.74],[6286.74],missing_record,Missing record in: Bank
+FIN-0057,0,1,1,[],[2125.82],[2125.82],missing_record,Missing record in: Bank
+FIN-0058,0,1,1,[],[7426.7],[7426.7],missing_record,Missing record in: Bank
+FIN-0059,0,1,1,[],[2052.32],[2052.32],missing_record,Missing record in: Bank
+FIN-0060,0,1,1,[],[4104.83],[4104.83],missing_record,Missing record in: Bank

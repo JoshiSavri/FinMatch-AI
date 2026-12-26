@@ -1,0 +1,11 @@
+reference_id,bank_count,razorpay_count,ledger_count,bank_amounts,razorpay_amounts,ledger_amounts,status,explanation
+FIN-0051,1,1,1,[4041.72],[4016.72],[4016.72],amount_mismatch,Amounts differ across financial sources.
+FIN-0052,1,1,1,[2515.32],[2490.32],[2490.32],amount_mismatch,Amounts differ across financial sources.
+FIN-0053,1,1,1,[3061.29],[3036.29],[3036.29],amount_mismatch,Amounts differ across financial sources.
+FIN-0054,2,1,1,"[9398.22, 9398.22]",[9398.22],[9398.22],duplicate,Multiple records found for the same reference ID.
+FIN-0055,2,1,1,"[6656.34, 6656.34]",[6656.34],[6656.34],duplicate,Multiple records found for the same reference ID.
+FIN-0056,0,1,1,[],[6286.74],[6286.74],missing_record,Missing record in: Bank
+FIN-0057,0,1,1,[],[2125.82],[2125.82],missing_record,Missing record in: Bank
+FIN-0058,0,1,1,[],[7426.7],[7426.7],missing_record,Missing record in: Bank
+FIN-0059,0,1,1,[],[2052.32],[2052.32],missing_record,Missing record in: Bank
+FIN-0060,0,1,1,[],[4104.83],[4104.83],missing_record,Missing record in: Bank
