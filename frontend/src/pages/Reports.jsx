@@ -8,7 +8,7 @@ import {
   RefreshCw,
   Download,
 } from "lucide-react";
-import { getSummary } from "../services/api";
+import api, { getSummary } from "../services/api";
 
 export default function Reports() {
   const [summary, setSummary] = useState(null);
@@ -36,17 +36,28 @@ export default function Reports() {
     loadSummary();
   }, []);
 
-  function downloadReport(endpoint, filename) {
-    const baseURL = "http://127.0.0.1:8081";
+async function downloadReport(endpoint, filename) {
+  try {
+    const response = await api.get(`/reports/${endpoint}`, {
+      responseType: "blob",
+    });
 
+    const url = window.URL.createObjectURL(response.data);
     const link = document.createElement("a");
-    link.href = `${baseURL}/api/reports/${endpoint}`;
+
+    link.href = url;
     link.download = filename;
 
     document.body.appendChild(link);
     link.click();
-    document.body.removeChild(link);
+    link.remove();
+
+    window.URL.revokeObjectURL(url);
+  } catch (err) {
+    console.error("Report download failed:", err);
+    alert("Unable to download report. Please try again.");
   }
+}
 
   if (loading) {
     return <div className="loading">Loading reports...</div>;

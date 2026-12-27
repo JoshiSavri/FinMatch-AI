@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
   Wallet,
@@ -6,7 +5,10 @@ import {
   AlertTriangle,
   Copy,
   RefreshCw,
+  FileSpreadsheet,
+  UploadCloud,
 } from "lucide-react";
+
 import {
   BarChart,
   Bar,
@@ -16,32 +18,78 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+
 import StatCard from "../components/StatCard";
 import { getSummary, getTransactions } from "../services/api";
 
-export default function Dashboard() {
+export default function Dashboard({ onNavigate }) {
   const [summary, setSummary] = useState(null);
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [empty, setEmpty] = useState(false);
 
   async function loadDashboard() {
     try {
       setLoading(true);
       setError("");
+      setEmpty(false);
 
-      const [summaryData, transactionData] = await Promise.all([
-        getSummary(),
-        getTransactions(),
-      ]);
+      const [summaryResult, transactionsResult] =
+        await Promise.allSettled([
+          getSummary(),
+          getTransactions(),
+        ]);
+
+      const results = [summaryResult, transactionsResult];
+
+      for (const result of results) {
+        if (result.status !== "rejected") continue;
+
+        const err = result.reason;
+        const detail = err.response?.data?.detail;
+
+        const noRecords =
+          typeof detail === "string" &&
+          detail.toLowerCase().includes(
+            "no reconciliation records found"
+          );
+
+        if (noRecords) {
+          setSummary(null);
+          setTransactions([]);
+          setEmpty(true);
+          return;
+        }
+
+        throw err;
+      }
+
+      const summaryData = summaryResult.value;
+      const transactionData = transactionsResult.value;
+      const records = transactionData.transactions || [];
 
       setSummary(summaryData);
-      setTransactions(transactionData.transactions || []);
+      setTransactions(records);
+
+      if (
+        Number(summaryData?.total_transactions || 0) === 0 &&
+        records.length === 0
+      ) {
+        setEmpty(true);
+      }
     } catch (err) {
-      setError(
-        err.response?.data?.detail ||
-        "Unable to connect to the reconciliation API."
-      );
+      setSummary(null);
+      setTransactions([]);
+
+      if (err.response?.status === 401) {
+        setError("Your session has expired. Please log in again.");
+      } else {
+        setError(
+          err.response?.data?.detail ||
+          "Unable to connect to the reconciliation API."
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -60,8 +108,18 @@ export default function Dashboard() {
       ]
     : [];
 
+  const matchPercentage = summary?.total_transactions
+    ? Math.round(
+        (summary.matched / summary.total_transactions) * 100
+      )
+    : 0;
+
   if (loading) {
-    return <div className="loading">Loading financial dashboard...</div>;
+    return (
+      <div className="loading">
+        Loading financial dashboard...
+      </div>
+    );
   }
 
   return (
@@ -70,7 +128,9 @@ export default function Dashboard() {
         <div>
           <p className="eyebrow">FINANCIAL OVERVIEW</p>
           <h1>Dashboard</h1>
-          <p className="muted">Monitor your financial reconciliation activity.</p>
+          <p className="muted">
+            Monitor your financial reconciliation activity.
+          </p>
         </div>
 
         <button className="refresh-btn" onClick={loadDashboard}>
@@ -80,7 +140,32 @@ export default function Dashboard() {
 
       {error && <div className="error-banner">{error}</div>}
 
-      {summary && (
+      {empty && !error && (
+        <section className="panel dashboard-empty">
+          <div className="dashboard-empty-icon">
+            <FileSpreadsheet size={34} />
+          </div>
+
+          <h2>Welcome to FinMatch AI</h2>
+
+          <p className="muted">
+            You haven't uploaded any reconciliation data yet.
+            Upload your first file to unlock your financial
+            dashboard, transaction insights and reports.
+          </p>
+
+          <button
+            type="button"
+            className="dashboard-upload-btn"
+            onClick={() => onNavigate?.("Upload Data")}
+          >
+            <UploadCloud size={18} />
+            Upload Data
+          </button>
+        </section>
+      )}
+
+      {summary && !empty && !error && (
         <>
           <section className="stats-grid">
             <StatCard
@@ -121,14 +206,19 @@ export default function Dashboard() {
               <div className="panel-heading">
                 <div>
                   <h3>Reconciliation Overview</h3>
-                  <p className="muted">Transaction status distribution</p>
+                  <p className="muted">
+                    Transaction status distribution
+                  </p>
                 </div>
               </div>
 
               <div className="chart-container">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      vertical={false}
+                    />
                     <XAxis dataKey="name" />
                     <YAxis allowDecimals={false} />
                     <Tooltip />
@@ -147,11 +237,7 @@ export default function Dashboard() {
               <p className="muted">Current processing results</p>
 
               <div className="status-number">
-                {summary.total_transactions
-                  ? Math.round(
-                      (summary.matched / summary.total_transactions) * 100
-                    )
-                  : 0}%
+                {matchPercentage}%
               </div>
 
               <p className="muted">Matched references</p>
@@ -159,13 +245,7 @@ export default function Dashboard() {
               <div className="progress-track">
                 <div
                   className="progress-fill"
-                  style={{
-                    width: `${
-                      summary.total_transactions
-                        ? (summary.matched / summary.total_transactions) * 100
-                        : 0
-                    }%`,
-                  }}
+                  style={{ width: `${matchPercentage}%` }}
                 />
               </div>
 
@@ -187,8 +267,11 @@ export default function Dashboard() {
             <div className="panel-heading">
               <div>
                 <h3>Recent Transactions</h3>
-                <p className="muted">Latest reconciliation results</p>
+                <p className="muted">
+                  Latest reconciliation results
+                </p>
               </div>
+
               <span className="record-count">
                 {transactions.length} records
               </span>
@@ -205,6 +288,7 @@ export default function Dashboard() {
                     <th>Status</th>
                   </tr>
                 </thead>
+
                 <tbody>
                   {transactions.slice(0, 10).map((item) => (
                     <tr key={item.reference_id}>
@@ -216,7 +300,7 @@ export default function Dashboard() {
                       <td>{item.ledger_amounts}</td>
                       <td>
                         <span className={`status-badge ${item.status}`}>
-                          {item.status.replaceAll("_", " ")}
+                          {item.status?.replaceAll("_", " ")}
                         </span>
                       </td>
                     </tr>
