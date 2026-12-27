@@ -28,10 +28,17 @@ allowed_origins = [
     "http://127.0.0.1:5173",
 ]
 
+frontend_urls = [
+    "https://fin-match-ai.vercel.app",
+    "https://fin-match-lg9t9nbi2-savrirjoshi-4931.vercel.app",
+]
+
 frontend_url = os.getenv("FRONTEND_URL", "").strip()
 
 if frontend_url:
-    allowed_origins.append(frontend_url.rstrip("/"))
+    frontend_urls.append(frontend_url.rstrip("/"))
+
+allowed_origins.extend(frontend_urls)
 
 app.add_middleware(
     CORSMiddleware,

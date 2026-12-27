@@ -1,0 +1,4 @@
+reference_id,bank_count,razorpay_count,ledger_count,bank_amounts,razorpay_amounts,ledger_amounts,status,explanation
+REF005,1,1,1,[999],[1099],[999],amount_mismatch,Amounts differ across financial sources.
+REF007,2,1,1,"[450, 450]",[450],[450],duplicate,Multiple records found for the same reference ID.
+REF008,1,1,0,[2100],[2100],[],missing_record,Missing record in: Ledger

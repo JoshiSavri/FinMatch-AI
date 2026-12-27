@@ -1,0 +1,8 @@
+reference_id,amount,entry_date,entry_id,transaction_date,is_valid,is_duplicate_id,source
+REF001,1200,2026-12-01,LED001,2026-12-01,True,False,Ledger
+REF002,850,2026-12-02,LED002,2026-12-02,True,False,Ledger
+REF003,2400,2026-12-03,LED003,2026-12-03,True,False,Ledger
+REF004,1750,2026-12-04,LED004,2026-12-04,True,False,Ledger
+REF005,999,2026-12-05,LED005,2026-12-05,True,False,Ledger
+REF006,3200,2026-12-06,LED006,2026-12-06,True,False,Ledger
+REF007,450,2026-12-07,LED007,2026-12-07,True,False,Ledger
