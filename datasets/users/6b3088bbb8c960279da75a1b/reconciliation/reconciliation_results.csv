@@ -1,9 +1,0 @@
-reference_id,bank_count,razorpay_count,ledger_count,bank_amounts,razorpay_amounts,ledger_amounts,status,explanation
-REF001,1,1,1,[1200],[1200],[1200],matched,All three financial sources agree.
-REF002,1,1,1,[850],[850],[850],matched,All three financial sources agree.
-REF003,1,1,1,[2400],[2400],[2400],matched,All three financial sources agree.
-REF004,1,1,1,[1750],[1750],[1750],matched,All three financial sources agree.
-REF005,1,1,1,[999],[1099],[999],amount_mismatch,Amounts differ across financial sources.
-REF006,1,1,1,[3200],[3200],[3200],matched,All three financial sources agree.
-REF007,2,1,1,"[450, 450]",[450],[450],duplicate,Multiple records found for the same reference ID.
-REF008,1,1,0,[2100],[2100],[],missing_record,Missing record in: Ledger

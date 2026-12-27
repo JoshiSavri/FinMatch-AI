@@ -1,9 +1,0 @@
-reference_id,amount,payment_date,payment_id,transaction_date,is_valid,is_duplicate_id,source
-REF001,1200,2026-12-01,PAY001,2026-12-01,True,False,Razorpay
-REF002,850,2026-12-02,PAY002,2026-12-02,True,False,Razorpay
-REF003,2400,2026-12-03,PAY003,2026-12-03,True,False,Razorpay
-REF004,1750,2026-12-04,PAY004,2026-12-04,True,False,Razorpay
-REF005,1099,2026-12-05,PAY005,2026-12-05,True,False,Razorpay
-REF006,3200,2026-12-06,PAY006,2026-12-06,True,False,Razorpay
-REF007,450,2026-12-07,PAY007,2026-12-07,True,False,Razorpay
-REF008,2100,2026-12-08,PAY008,2026-12-08,True,False,Razorpay

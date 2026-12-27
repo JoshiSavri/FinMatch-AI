@@ -28,3 +28,8 @@ Thumbs.db
 
 # Temporary files
 *.tmp
+# User-specific uploaded and processed financial data
+datasets/users/
+
+# Local debugging scripts
+backend/check_login.py
